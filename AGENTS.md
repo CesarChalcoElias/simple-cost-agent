@@ -1,3 +1,7 @@
+# Repository language
+
+Use English for all repository content, including source code, identifiers, comments, documentation, examples, configuration, and commit messages, regardless of the language used in conversation.
+
 # Commit conventions
 
 Write all commit messages in English and follow this format:
