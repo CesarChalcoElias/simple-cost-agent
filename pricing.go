@@ -1,7 +1,12 @@
+package main
+
+import "fmt"
+
 type ModelSize string
-type TokenType string
-type TokenPrice float64
-type PricingList map[ModelSize]map[TokenType]TokenPrice
+type CostPerMillionTokens struct {
+	Input  float64
+	Output float64
+}
 
 const (
 	SmallModelSize  ModelSize = "small"
@@ -9,37 +14,25 @@ const (
 	LargeModelSize  ModelSize = "large"
 )
 
-const (
-	TokenTypeInput  TokenType = "input"
-	TokenTypeOutput TokenType = "output"
-)
-
-const 1MTokenAmount = 1000000
-
-func NewTokenPrice(price float64, tokenAmount int) (TokenPrice, error) {
-
-	if math.IsNaN(price) || math.IsInf(price, 0) {
-		return 0, fmt.Errorf("invalid price: %v", price)
-	}
-
-	if tokenAmount <= 0 || price <= 0 {
-		return 0, fmt.Errorf("invalid token amount or price")
-	}
-
-	return TokenPrice(price / float64(tokenAmount)), nil
-}
-
-var pricingList = PricingList{
+var pricingList = map[ModelSize]CostPerMillionTokens{
 	SmallModelSize: {
-		TokenTypeInput:  TokenPrice(0.0001, 1MTokenAmount),
-		TokenTypeOutput: TokenPrice(0.0002, 1MTokenAmount),
+		Input:  0.25,
+		Output: 1.00,
 	},
 	MediumModelSize: {
-		TokenTypeInput:  TokenPrice(0.0002, 1MTokenAmount),
-		TokenTypeOutput: TokenPrice(0.0004, 1MTokenAmount),
+		Input:  2.50,
+		Output: 10.0,
 	},
 	LargeModelSize: {
-		TokenTypeInput:  TokenPrice(0.0004, 1MTokenAmount),
-		TokenTypeOutput: TokenPrice(0.0008, 1MTokenAmount),
+		Input:  15.0,
+		Output: 60.0,
 	},
+}
+
+func GetCostPerMillionTokens(modelSize ModelSize) (CostPerMillionTokens, error) {
+	cost, exists := pricingList[modelSize]
+	if !exists {
+		return CostPerMillionTokens{}, fmt.Errorf("invalid model size: %s", modelSize)
+	}
+	return cost, nil
 }
