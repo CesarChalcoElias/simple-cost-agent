@@ -39,6 +39,11 @@ func TestCalculateCost(t *testing.T) {
 		{LargeModelSize, 5_000_000, 10_000_000, CostBreakdown{InputCost: 75.00, OutputCost: 600.00, TotalCost: 675.00, Currency: "USD"}, false},
 		{"invalid", 1_000_000, 1_000_000, CostBreakdown{}, true},
 		{SmallModelSize, -1_000_000, 1_000_000, CostBreakdown{}, true},
+		{SmallModelSize, 1_000_000, -1_000_000, CostBreakdown{}, true},
+		{SmallModelSize, -1_000_000, -1_000_000, CostBreakdown{}, true},
+		{MediumModelSize, 0, 1_000_000, CostBreakdown{InputCost: 0.00, OutputCost: 10.00, TotalCost: 10.00, Currency: "USD"}, false},
+		{MediumModelSize, 1_000_000, 0, CostBreakdown{InputCost: 2.50, OutputCost: 0.00, TotalCost: 2.50, Currency: "USD"}, false},
+		{LargeModelSize, 0, 0, CostBreakdown{InputCost: 0.00, OutputCost: 0.00, TotalCost: 0.00, Currency: "USD"}, false},
 	}
 
 	for _, test := range tests {
