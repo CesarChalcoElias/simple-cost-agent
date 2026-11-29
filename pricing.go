@@ -7,6 +7,12 @@ type CostPerMillionTokens struct {
 	Input  float64
 	Output float64
 }
+type CostBreakdown struct {
+	InputCost  float64
+	OutputCost float64
+	TotalCost  float64
+	Currency   string
+}
 
 const (
 	SmallModelSize  ModelSize = "small"
@@ -35,4 +41,26 @@ func GetCostPerMillionTokens(modelSize ModelSize) (CostPerMillionTokens, error) 
 		return CostPerMillionTokens{}, fmt.Errorf("invalid model size: %s", modelSize)
 	}
 	return cost, nil
+}
+
+func CalculateCost(modelSize ModelSize, inputTokens, outputTokens int) (CostBreakdown, error) {
+	costPerMillion, err := GetCostPerMillionTokens(modelSize)
+	if err != nil {
+		return CostBreakdown{}, err
+	}
+
+	if inputTokens < 0 || outputTokens < 0 {
+		return CostBreakdown{}, fmt.Errorf("token counts cannot be negative")
+	}
+
+	inputCost := (float64(inputTokens) / 1_000_000) * costPerMillion.Input
+	outputCost := (float64(outputTokens) / 1_000_000) * costPerMillion.Output
+
+	totalCost := inputCost + outputCost
+	return CostBreakdown{
+		InputCost:  inputCost,
+		OutputCost: outputCost,
+		TotalCost:  totalCost,
+		Currency:   "USD",
+	}, nil
 }
