@@ -1,7 +1,17 @@
 package main
 
-import "fmt"
+import (
+	"log/slog"
+	"net/http"
+	"os"
+
+	"github.com/CesarChalcoElias/simple-cost-agent/server"
+)
 
 func main() {
-	fmt.Println("I'm an agent!")
+	router := server.NewRouter()
+	if err := http.ListenAndServe(":8080", router); err != nil {
+		slog.Error("Server failed...", "error", err)
+		os.Exit(1)
+	}
 }
