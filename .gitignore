@@ -12,3 +12,9 @@
 
 # macOS metadata
 .DS_Store
+
+# Images and media
+/img
+*.png
+*.jpg
+*.jpeg
