@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/CesarChalcoElias/simple-cost-agent/server"
+	"simple-cost-agent/server"
 )
 
 func main() {
