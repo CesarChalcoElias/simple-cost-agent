@@ -3,16 +3,6 @@ package pricing
 import "fmt"
 
 type ModelSize string
-type CostPerMillionTokens struct {
-	Input  float64
-	Output float64
-}
-type CostBreakdown struct {
-	InputCost  float64
-	OutputCost float64
-	TotalCost  float64
-	Currency   string
-}
 
 const (
 	SmallModelSize  ModelSize = "small"
@@ -33,6 +23,18 @@ var pricingList = map[ModelSize]CostPerMillionTokens{
 		Input:  15.0,
 		Output: 60.0,
 	},
+}
+
+type CostPerMillionTokens struct {
+	Input  float64
+	Output float64
+}
+
+type CostBreakdown struct {
+	InputCost  float64
+	OutputCost float64
+	TotalCost  float64
+	Currency   string
 }
 
 func GetCostPerMillionTokens(modelSize ModelSize) (CostPerMillionTokens, error) {
