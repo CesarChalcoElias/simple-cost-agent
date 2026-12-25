@@ -1,12 +1,12 @@
-# LLM Cost Agent
+# Cost Estimation Agent
 
-LLM Cost Agent helps users estimate LLM inference costs through a conversation. Users describe their input and output token usage, name a model, and get a cost calculation based on the model catalog.
+Cost Estimation Agent helps users estimate LLM inference costs through a conversation. Users describe their input and output token usage, name a model, and get a cost calculation based on the model catalog.
 
 ## Architecture
 
 The diagram shows the intended agent architecture.
 
-![LLM Cost Agent architecture](img/agent-architecture.png)
+![Cost Estimation Agent architecture](img/agent-architecture.png)
 
 ## Components
 
