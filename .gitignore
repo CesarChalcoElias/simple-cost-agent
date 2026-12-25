@@ -14,7 +14,9 @@
 .DS_Store
 
 # Images and media
-/img
+/img/*
+!/img/agent-architecture.png
 *.png
+!/img/agent-architecture.png
 *.jpg
 *.jpeg
