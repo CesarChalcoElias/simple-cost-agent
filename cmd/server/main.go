@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"os"
 
-	"simple-cost-agent/server"
+	"simple-cost-agent/internal/server"
 )
 
 func main() {
