@@ -19,3 +19,6 @@
 !/img/agent-architecture.png
 *.jpg
 *.jpeg
+
+# Local agent customizations
+/.agents/
